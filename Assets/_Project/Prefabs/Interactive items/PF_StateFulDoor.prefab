@@ -302,6 +302,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3693392383183576154}
   - component: {fileID: 7905552444128006231}
+  - component: {fileID: 5156942376414284684}
   m_Layer: 0
   m_Name: PF_StateFulDoor
   m_TagString: Untagged
@@ -343,3 +344,16 @@ MonoBehaviour:
   openVisual: {fileID: 4133688450869980457}
   lockedIndicator: {fileID: 2603862124818429256}
   initialState: 0
+--- !u!114 &5156942376414284684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4717161632950440595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3aa1ac2cb0948348bdd8976800f44a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Views.DoorStateConsoleView
+  door: {fileID: 7905552444128006231}

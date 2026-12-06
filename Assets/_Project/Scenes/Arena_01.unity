@@ -1374,6 +1374,52 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &837466575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 837466576}
+  - component: {fileID: 837466577}
+  m_Layer: 0
+  m_Name: StateDemoControler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &837466576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 837466575}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1249994290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &837466577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 837466575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a27556e8f8ba434790b8222eb52195d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Debugging.StateDemoController
+  targetDoor: {fileID: 7515491068318938460}
+  targetBeacon: {fileID: 7214343552245123177}
 --- !u!1001 &1063823697
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1503,6 +1549,8 @@ Transform:
   m_Children:
   - {fileID: 1134056578}
   - {fileID: 1373776701}
+  - {fileID: 837466576}
+  - {fileID: 2078579098}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1251678002 stripped
@@ -2432,6 +2480,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3932393174951539204, guid: 797d32386863e6a44a5caee30b759235, type: 3}
   m_PrefabInstance: {fileID: 1977089941}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2078579097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2078579098}
+  m_Layer: 0
+  m_Name: InterectiveObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2078579098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078579097}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7515491068318938459}
+  - {fileID: 7214343552245123176}
+  m_Father: {fileID: 1249994290}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2125908906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2566,11 +2647,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 2078579098}
     m_Modifications:
     - target: {fileID: 2129197610685798273, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_Name
-      value: PF_StatefulBeacon
+      value: PF_StatefulBeacon_01
       objectReference: {fileID: 0}
     - target: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2590,15 +2671,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2617,13 +2698,29 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
+--- !u!4 &7214343552245123176 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4537915470834892251, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
+  m_PrefabInstance: {fileID: 7214343552245123175}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7214343552245123177 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5226036536533194999, guid: 592c12460b5a9ee49951e4172f5161d9, type: 3}
+  m_PrefabInstance: {fileID: 7214343552245123175}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a00675a2b9c92b7428cad2051939c8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Beacon.StatefulBeacon
 --- !u!1001 &7515491068318938458
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 2078579098}
     m_Modifications:
     - target: {fileID: 3693392383183576154, guid: 36223491975714c4aaec1e7ffb75db5c, type: 3}
       propertyPath: m_LocalScale.x
@@ -2686,6 +2783,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 36223491975714c4aaec1e7ffb75db5c, type: 3}
+--- !u!4 &7515491068318938459 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3693392383183576154, guid: 36223491975714c4aaec1e7ffb75db5c, type: 3}
+  m_PrefabInstance: {fileID: 7515491068318938458}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7515491068318938460 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7905552444128006231, guid: 36223491975714c4aaec1e7ffb75db5c, type: 3}
+  m_PrefabInstance: {fileID: 7515491068318938458}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39233772788cbdb4b9a4d1c5a558927f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Door.StatefulDoor
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2694,5 +2807,3 @@ SceneRoots:
   - {fileID: 466058135}
   - {fileID: 1249994290}
   - {fileID: 1430637939}
-  - {fileID: 7515491068318938458}
-  - {fileID: 7214343552245123175}

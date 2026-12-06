@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4537915470834892251}
   - component: {fileID: 5226036536533194999}
+  - component: {fileID: 979279604977965621}
   m_Layer: 0
   m_Name: PF_StatefulBeacon
   m_TagString: Untagged
@@ -52,6 +53,19 @@ MonoBehaviour:
   activeVisual: {fileID: 8877494707848618098}
   brokenVisual: {fileID: 4369855441204877866}
   initialState: 0
+--- !u!114 &979279604977965621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129197610685798273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 238497d5660048549b1a14cccab498a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Views.BeaconStateConsoleView
+  beacon: {fileID: 5226036536533194999}
 --- !u!1 &2247208754854257462
 GameObject:
   m_ObjectHideFlags: 0
