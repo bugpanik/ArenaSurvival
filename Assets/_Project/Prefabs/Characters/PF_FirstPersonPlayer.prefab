@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 124042924535300937}
   - component: {fileID: 6027975470511920755}
   - component: {fileID: 9105718786903527415}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
@@ -151,7 +151,8 @@ GameObject:
   - component: {fileID: 6958128905497974782}
   - component: {fileID: 6006093898751600399}
   - component: {fileID: 3143883909462628655}
-  m_Layer: 0
+  - component: {fileID: 841381768686716319}
+  m_Layer: 8
   m_Name: PF_FirstPersonPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
@@ -261,3 +262,17 @@ MonoBehaviour:
   maximumPushableMass: 10
   minimumPlayerSpeed: 0.5
   repeatPushDelay: 0.15
+--- !u!114 &841381768686716319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3813422339541653030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 299a7530a1c8172448b5e58233eeacb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.Interaction.PlayerLeverInteractor
+  viewCamera: {fileID: 6027975470511920755}
+  interactionDistance: 2.5
