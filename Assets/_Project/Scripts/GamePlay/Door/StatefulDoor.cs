@@ -5,93 +5,126 @@ using UnityEngine;
 namespace ArenaSurvival.Gameplay.Door
 {
     /// <summary>
-    /// Проверяет команды двери, хранит состояние и обновляет её изображение.
-    /// Не читает клавиатуру и не управляет Player.
+    /// Хранит логическое состояние двери.
+    ///
+    /// Перемещением створки занимается DoorMotionView.
+    /// Компонент не читает клавиатуру и не изменяет Transform.
     /// </summary>
     public sealed class StatefulDoor : MonoBehaviour, IStateful
     {
-        [Header("Visual Objects")]
-        [SerializeField] private GameObject closedVisual;
-        [SerializeField] private GameObject openVisual;
-        [SerializeField] private GameObject lockedIndicator;
-
         [Header("State")]
-        [SerializeField] private DoorState initialState = DoorState.Locked;
+        [SerializeField]
+        private DoorState initialState = DoorState.Locked;
 
         private DoorState currentState;
+        private bool initialized;
 
-        public DoorState CurrentState => currentState;
-        public string CurrentStateName => currentState.ToString();
+        /// <summary>
+        /// Уведомляет подписчиков об успешном изменении состояния.
+        /// Повторная установка того же состояния не вызывает событие.
+        /// </summary>
         public event Action<DoorState> StateChanged;
+
+        /// <summary>
+        /// До Awake возвращаем настроенное начальное состояние.
+        /// Это позволяет читать свойство независимо от порядка
+        /// инициализации разных компонентов.
+        /// </summary>
+        public DoorState CurrentState =>
+            initialized ? currentState : initialState;
+
+        public string CurrentStateName =>
+            CurrentState.ToString();
 
         private void Awake()
         {
-            if (closedVisual == null || openVisual == null || lockedIndicator == null)
+            EnsureInitialized();
+        }
+
+        private void EnsureInitialized()
+        {
+            if (initialized)
             {
-                Debug.LogError("StatefulDoor: назначьте все три Visual Objects.", this);
-                enabled = false;
                 return;
             }
 
-            // Сначала устанавливаем начальное представление, без уведомления.
-            ApplyState(initialState, notify: false);
-        }
-
-        /// <summary>Запирает только закрытую дверь.</summary>
-        public void Lock()
-        {
-            if (!isActiveAndEnabled || currentState != DoorState.Closed) return;
-            ApplyState(DoorState.Locked);
-        }
-
-        /// <summary>Снимает блокировку, но не открывает дверь.</summary>
-        public void Unlock()
-        {
-            if (!isActiveAndEnabled || currentState != DoorState.Locked) return;
-            ApplyState(DoorState.Closed);
-        }
-
-        /// <summary>Открывает закрытую незапертую дверь.</summary>
-        public void Open()
-        {
-            if (!isActiveAndEnabled || currentState != DoorState.Closed) return;
-            ApplyState(DoorState.Open);
-        }
-
-        /// <summary>Закрывает открытую дверь, не запирая её.</summary>
-        public void Close()
-        {
-            if (!isActiveAndEnabled || currentState != DoorState.Open) return;
-            ApplyState(DoorState.Closed);
-        }
-
-        /// <summary>Переключает Open/Closed; Locked остаётся Locked.</summary>
-        public void ToggleOpenClosed()
-        {
-            if (currentState == DoorState.Open) Close();
-            else if (currentState == DoorState.Closed) Open();
+            currentState = initialState;
+            initialized = true;
         }
 
         /// <summary>
-        /// Записывает новое состояние, обновляет объекты и затем сообщает
-        /// подписчикам о фактическом переходе.
+        /// Запирает только логически закрытую дверь.
+        /// Для Open сначала необходимо вызвать Close.
         /// </summary>
-        private void ApplyState(DoorState newState, bool notify = true)
+        public void Lock()
         {
-            bool stateChanged = currentState != newState;
-            currentState = newState;
-            RefreshVisuals();
+            if (CurrentState != DoorState.Closed)
+            {
+                return;
+            }
 
-            if (notify && stateChanged)
-                StateChanged?.Invoke(currentState);
+            ChangeState(DoorState.Locked);
         }
 
-        /// <summary>Приводит три дочерних объекта к текущему состоянию.</summary>
-        private void RefreshVisuals()
+        public void Unlock()
         {
-            closedVisual.SetActive(currentState != DoorState.Open);
-            openVisual.SetActive(currentState == DoorState.Open);
-            lockedIndicator.SetActive(currentState == DoorState.Locked);
+            if (CurrentState != DoorState.Locked)
+            {
+                return;
+            }
+
+            ChangeState(DoorState.Closed);
+        }
+
+        public void Open()
+        {
+            if (CurrentState != DoorState.Closed)
+            {
+                return;
+            }
+
+            ChangeState(DoorState.Open);
+        }
+
+        public void Close()
+        {
+            if (CurrentState != DoorState.Open)
+            {
+                return;
+            }
+
+            ChangeState(DoorState.Closed);
+        }
+
+        /// <summary>
+        /// Переключает Open и Closed.
+        /// Запертая дверь не открывается.
+        /// </summary>
+        public void ToggleOpenClosed()
+        {
+            if (CurrentState == DoorState.Open)
+            {
+                Close();
+            }
+            else if (CurrentState == DoorState.Closed)
+            {
+                Open();
+            }
+        }
+
+        private void ChangeState(DoorState newState)
+        {
+            EnsureInitialized();
+
+            if (currentState == newState)
+            {
+                return;
+            }
+
+            currentState = newState;
+
+            // Событие сообщает об уже произошедшем изменении.
+            StateChanged?.Invoke(currentState);
         }
     }
 }
