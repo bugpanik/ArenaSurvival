@@ -5,10 +5,8 @@ using UnityEngine;
 namespace ArenaSurvival.Gameplay.Door
 {
     /// <summary>
-    /// Хранит логическое состояние двери.
-    ///
-    /// Перемещением створки занимается DoorMotionView.
-    /// Компонент не читает клавиатуру и не изменяет Transform.
+    /// Хранит только логическое состояние двери.
+    /// Перемещением створки занимается отдельный DoorMotionView.
     /// </summary>
     public sealed class StatefulDoor : MonoBehaviour, IStateful
     {
@@ -19,22 +17,14 @@ namespace ArenaSurvival.Gameplay.Door
         private DoorState currentState;
         private bool initialized;
 
-        /// <summary>
-        /// Уведомляет подписчиков об успешном изменении состояния.
-        /// Повторная установка того же состояния не вызывает событие.
-        /// </summary>
         public event Action<DoorState> StateChanged;
 
-        /// <summary>
-        /// До Awake возвращаем настроенное начальное состояние.
-        /// Это позволяет читать свойство независимо от порядка
-        /// инициализации разных компонентов.
-        /// </summary>
+        // До Awake возвращаем настроенное начальное состояние.
+        // Это позволяет безопасно читать его из ранних callbacks.
         public DoorState CurrentState =>
             initialized ? currentState : initialState;
 
-        public string CurrentStateName =>
-            CurrentState.ToString();
+        public string CurrentStateName => CurrentState.ToString();
 
         private void Awake()
         {
@@ -52,12 +42,9 @@ namespace ArenaSurvival.Gameplay.Door
             initialized = true;
         }
 
-        /// <summary>
-        /// Запирает только логически закрытую дверь.
-        /// Для Open сначала необходимо вызвать Close.
-        /// </summary>
         public void Lock()
         {
+            // Открытую дверь нельзя сразу запереть.
             if (CurrentState != DoorState.Closed)
             {
                 return;
@@ -68,38 +55,28 @@ namespace ArenaSurvival.Gameplay.Door
 
         public void Unlock()
         {
-            if (CurrentState != DoorState.Locked)
+            if (CurrentState == DoorState.Locked)
             {
-                return;
+                ChangeState(DoorState.Closed);
             }
-
-            ChangeState(DoorState.Closed);
         }
 
         public void Open()
         {
-            if (CurrentState != DoorState.Closed)
+            if (CurrentState == DoorState.Closed)
             {
-                return;
+                ChangeState(DoorState.Open);
             }
-
-            ChangeState(DoorState.Open);
         }
 
         public void Close()
         {
-            if (CurrentState != DoorState.Open)
+            if (CurrentState == DoorState.Open)
             {
-                return;
+                ChangeState(DoorState.Closed);
             }
-
-            ChangeState(DoorState.Closed);
         }
 
-        /// <summary>
-        /// Переключает Open и Closed.
-        /// Запертая дверь не открывается.
-        /// </summary>
         public void ToggleOpenClosed()
         {
             if (CurrentState == DoorState.Open)
@@ -122,8 +99,6 @@ namespace ArenaSurvival.Gameplay.Door
             }
 
             currentState = newState;
-
-            // Событие сообщает об уже произошедшем изменении.
             StateChanged?.Invoke(currentState);
         }
     }
