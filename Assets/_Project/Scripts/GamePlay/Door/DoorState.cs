@@ -5,6 +5,7 @@ namespace ArenaSurvival.Gameplay.Door
     {
         Locked,
         Closed,
+        Opening,
         Open
     }
 }

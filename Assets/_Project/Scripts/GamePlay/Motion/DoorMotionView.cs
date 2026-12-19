@@ -23,6 +23,11 @@ namespace ArenaSurvival.Gameplay.Motion
         private bool started;
         private bool subscribed;
 
+        /// <summary>Створка ещё движется к целевой точке.</summary>
+        public bool IsMoving =>
+            targetPoint != null && doorBody != null &&
+            Vector3.Distance(doorBody.position, targetPoint.position) > 0.01f;
+
         private void Awake()
         {
             if (door == null ||
