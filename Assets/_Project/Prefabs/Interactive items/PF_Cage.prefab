@@ -808,6 +808,7 @@ GameObject:
   m_Component:
   - component: {fileID: 979982080693242097}
   - component: {fileID: 2625872877945638836}
+  - component: {fileID: 8631166049728161468}
   m_Layer: 0
   m_Name: PF_Cage
   m_TagString: Untagged
@@ -860,11 +861,26 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 2
+  m_CollisionDetection: 3
+--- !u!114 &8631166049728161468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272708448218906326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dcf16a5bb1b2a84aa49618e44332f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArenaSurvivalGamePlay::ArenaSurvival.Gameplay.PhysicsLab.CageReleaseController
+  loweringDistance: 4
+  loweringDuration: 3
+  balls: []
 --- !u!1 &1300693282973762089
 GameObject:
   m_ObjectHideFlags: 0
@@ -1952,7 +1968,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4728062101431123448
 Transform:
   m_ObjectHideFlags: 0
@@ -4503,7 +4519,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &921105967800573816
 Transform:
   m_ObjectHideFlags: 0
@@ -5045,7 +5061,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7599606202811519337
 Transform:
   m_ObjectHideFlags: 0
@@ -5273,7 +5289,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6415288968281030313
 Transform:
   m_ObjectHideFlags: 0
